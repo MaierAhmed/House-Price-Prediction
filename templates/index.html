@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 10px; max-width: 500px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.2);}
+        input[type="number"] { width: 100%; padding: 10px; margin: 8px 0; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #45a049; }
+        .prediction { margin-top: 20px; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>House Price Prediction</h2>
+        <form method="POST">
+            <label>Total Area (sq. ft.):</label>
+            <input type="number" name="area" step="0.01" required>
+
+            <label>Bedrooms:</label>
+            <input type="number" name="bedrooms" required>
+
+            <label>Bathrooms:</label>
+            <input type="number" name="baths" required>
+
+            <label>Latitude:</label>
+            <input type="number" name="latitude" step="0.0001" required>
+
+            <label>Longitude:</label>
+            <input type="number" name="longitude" step="0.0001" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+            <div class="prediction">{{ prediction }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
